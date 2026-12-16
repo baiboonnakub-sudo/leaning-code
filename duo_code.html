@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Code Quest – เรียนโค้ดแบบด่านๆ</title>
+<meta name="claude:search" content="เว็บเรียนโค้ดพื้นฐานภาษาไทยแบบเกม มีเส้นทางด่านต่อเนื่อง 5 บทเรียน (คำสั่ง ตัวแปร เงื่อนไข ลูป ฟังก์ชัน) แต่ละบทมีแบบฝึกสั้นๆ เลือกคำตอบและเรียงโค้ด มี XP หัวใจ และแถบความคืบหน้า คล้าย Duolingo">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f2ec;--grid:#c9e0d4;--ink:#1c2a4a;--card:#fff;--muted:#5b6b86;--go:#1fa6a0;--hot:#f25f7a;--sun:#ffc93c;--lock:#b9c5d3;--line:#1c2a4a2a;--okbg:#d4f4ee;--badbg:#ffe0e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a2e;--grid:#1b2a47;--ink:#eaf1ff;--card:#18243d;--muted:#9fb0cf;--lock:#3a4766;--line:#eaf1ff2a;--okbg:#10403f;--badbg:#4a1f2c}}
+:root[data-theme="dark"]{--bg:#111a2e;--grid:#1b2a47;--ink:#eaf1ff;--card:#18243d;--muted:#9fb0cf;--lock:#3a4766;--line:#eaf1ff2a;--okbg:#10403f;--badbg:#4a1f2c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:'Sarabun',system-ui,sans-serif;font-size:17px;line-height:1.5;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,button,.k{font-family:'Kanit',system-ui,sans-serif}
+button{cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#home{max-width:480px;margin:0 auto;padding:12px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:'Kanit';font-weight:600;padding:8px 0}
+.unit{background:var(--go);color:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin:8px 0 28px}
+.unit h2{margin:0;font-size:20px}.unit p{margin:0;opacity:.95;font-size:15px}
+.path{display:flex;flex-direction:column;align-items:center;gap:26px}
+.node{width:84px;height:84px;border-radius:50%;border:3px solid var(--ink);background:var(--lock);font-size:36px;box-shadow:0 7px 0 var(--ink);position:relative;display:flex;align-items:center;justify-content:center;transition:transform .1s}
+.node:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.node.cur{background:var(--go)}.node.done{background:var(--sun)}
+.node:disabled{cursor:not-allowed}.node:disabled span{filter:grayscale(1);opacity:.55}
+.node .bub{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:1px 12px;font-size:15px;font-weight:700;white-space:nowrap;animation:bob 1.4s ease-in-out infinite}
+.node .chk{position:absolute;right:-4px;bottom:-2px;font-size:22px}
+.lab{font-family:'Kanit';font-weight:600;text-align:center;margin-top:10px;font-size:15px}
+@keyframes bob{50%{transform:translate(-50%,-5px)}}
+#lesson{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+#lesson.on{display:flex}
+.bar{max-width:640px;width:100%;margin:0 auto;display:flex;align-items:center;gap:12px;padding:14px 16px}
+.x{background:none;border:0;font-size:26px;line-height:1;color:var(--muted)}
+.prog{flex:1;height:16px;background:var(--lock);border-radius:99px;overflow:hidden;border:2px solid var(--ink)}
+.prog i{display:block;height:100%;width:0;background:var(--go);transition:width .3s}
+.hearts{font-family:'Kanit';font-weight:700;color:var(--hot)}
+.body{flex:1;overflow:auto;max-width:640px;width:100%;margin:0 auto;padding:8px 16px 24px}
+.body h2{font-size:clamp(21px,5vw,26px);margin:8px 0 14px;line-height:1.3}
+pre{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin:0 0 16px;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-family:'Sarabun';font-size:17px;min-height:48px}
+.opt.sel{border-color:var(--go);background:var(--okbg)}
+.slot{min-height:56px;border-bottom:2px solid var(--line);border-top:2px solid var(--line);padding:6px 0;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;align-items:center}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.tok{background:var(--card);border:2px solid var(--ink);border-bottom-width:5px;border-radius:10px;padding:6px 12px;font:16px ui-monospace,Menlo,Consolas,monospace;min-height:44px}
+.tok.used{visibility:hidden}
+.foot{border-top:2px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.foot.ok{background:var(--okbg)}.foot.bad{background:var(--badbg)}
+.foot>div{max-width:640px;margin:0 auto}
+.fb{font-family:'Kanit';font-weight:700;font-size:19px;margin-bottom:10px;min-height:0}
+.foot.ok .fb{color:var(--go)}.foot.bad .fb{color:var(--hot)}
+.cta{width:100%;font-weight:700;font-size:18px;padding:13px;border:2px solid var(--ink);border-bottom-width:5px;border-radius:14px;background:var(--go);color:#fff}
+.cta:disabled{background:var(--lock);color:var(--muted);border-color:var(--line);cursor:not-allowed}
+.foot.bad .cta{background:var(--hot)}
+.end{text-align:center;padding-top:8vh}
+.end .big{font-size:76px}.end h2{font-size:30px}
+.stats{display:flex;gap:12px;justify-content:center;margin:18px 0}
+.stats div{border:2px solid var(--ink);border-radius:12px;background:var(--card);padding:8px 18px;font-family:'Kanit';font-weight:600}
+.tabs{display:flex;gap:8px;margin:6px 0 16px}.tabs button{flex:1;font-weight:600;padding:9px;border:2px solid var(--ink);border-bottom-width:5px;border-radius:12px;background:var(--card);font-size:16px}.tabs .on{background:var(--sun);color:#1c2a4a}
+.gbox{text-align:center;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:18px;margin-bottom:22px}.egg{font-size:72px;line-height:1.1}.gbox p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.gv h2{font-size:20px;margin:0 0 10px}
+.coll{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cc{background:var(--card);border:3px solid var(--c,var(--lock));border-radius:14px;text-align:center;padding:10px 4px;font-size:14px;position:relative;line-height:1.3}.cc b{display:block;font-size:42px;line-height:1.2}.cc small{color:var(--muted)}.cc.no{opacity:.6}.cc.no b{filter:grayscale(1) brightness(.5)}.cc i{position:absolute;top:2px;right:7px;font-style:normal;font-weight:700;font-size:12px}
+#rev{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9;padding:16px}#rev.on{display:flex}
+.rc{background:var(--card);border:4px solid var(--c);border-radius:20px;padding:22px;text-align:center;max-width:320px;width:100%;box-shadow:0 0 36px var(--c);animation:pop .5s}.rc b{display:block;font-size:96px;line-height:1.2}.rc h2{margin:4px 0}.rc .badge{display:inline-block;background:var(--c);color:#1c2a4a;border-radius:99px;padding:0 14px;font-weight:700}
+@keyframes pop{0%{transform:scale(.3) rotate(-12deg)}70%{transform:scale(1.1)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.node .bub{animation:none}.prog i{transition:none}.rc{animation:none}}
+</style>
+</head>
+<body>
+<main id="home">
+ <div class="top"><span>🤖 Code Quest</span><span><span id="hgem">💎 0</span> &nbsp; <span id="hxp">⚡ 0 XP</span></span></div>
+ <div class="tabs"><button id="t1" class="on">เส้นทาง</button><button id="t2">ตัวละคร</button></div>
+ <div id="pv">
+ <div class="unit"><h2>หน่วยที่ 1: เริ่มต้นเขียนโค้ด</h2><p>ภาษาตัวอย่าง: Python</p></div>
+ <div class="path" id="path"></div>
+ </div>
+ <div id="gv" class="gv" hidden>
+  <div class="gbox"><div class="egg">🎁</div><button class="cta" id="pull">สุ่มตัวละคร (💎 30)</button><p id="gmsg">ผ่านบทเรียนเพื่อสะสมเพชร ตัวซ้ำคืนเพชร 💎 5</p></div>
+  <h2 class="k">คอลเลกชัน <span id="ccount"></span></h2>
+  <div class="coll" id="coll"></div>
+ </div>
+ <div id="rev"></div>
+</main>
+<section id="lesson" aria-live="polite"></section>
+<script>
+const LS=[
+{t:'คำสั่งแรก',i:'💬',q:[
+ {q:'โปรแกรมคอมพิวเตอร์ทำงานอย่างไร?',o:['เรียงจากบนลงล่างทีละบรรทัด','สุ่มทำบรรทัดไหนก็ได้','เริ่มจากบรรทัดสุดท้าย'],a:0},
+ {q:'โค้ดนี้แสดงผลอะไรบนจอ?',code:'print("สวัสดี")',o:['สวัสดี','print','"สวัสดี" พร้อมเครื่องหมายคำพูด','ไม่แสดงอะไร'],a:0},
+ {q:'เรียงโค้ดให้แสดงคำว่า Hi',arr:['print','(','"Hi"',')','say'],ans:'print("Hi")'},
+ {q:'บรรทัดแรกที่แสดงบนจอคืออะไร?',code:'print("A")\nprint("B")',o:['A','B','AB'],a:0}]},
+{t:'ตัวแปร',i:'📦',q:[
+ {q:'ตัวแปรเปรียบเหมือนอะไร?',o:['กล่องที่มีชื่อ ไว้เก็บค่า','ปุ่มปิดโปรแกรม','รูปภาพบนหน้าเว็บ'],a:0},
+ {q:'โค้ดนี้แสดงผลอะไร?',code:'age = 10\nprint(age)',o:['10','age','ไม่มีอะไร'],a:0},
+ {q:'โค้ดนี้แสดงผลอะไร?',code:'x = 5\nx = 8\nprint(x)',o:['5','8','13'],a:1},
+ {q:'สร้างตัวแปร name ที่เก็บข้อความ "Mali"',arr:['name','=','"Mali"','=='],ans:'name="Mali"'}]},
+{t:'เงื่อนไข if',i:'🔀',q:[
+ {q:'คำสั่ง if ใช้ทำอะไร?',o:['ทำคำสั่งเมื่อเงื่อนไขเป็นจริง','ทำซ้ำคำสั่งไปเรื่อยๆ','ลบตัวแปรทิ้ง'],a:0},
+ {q:'โค้ดนี้แสดงผลอะไร?',code:'score = 80\nif score >= 50:\n    print("ผ่าน")',o:['ผ่าน','ไม่แสดงอะไร','score'],a:0},
+ {q:'โค้ดนี้แสดงผลอะไร?',code:'n = 3\nif n > 5:\n    print("มาก")\nelse:\n    print("น้อย")',o:['มาก','น้อย','ทั้งสองคำ'],a:1},
+ {q:'เรียงเงื่อนไข: ถ้า x มากกว่า 10',arr:['if','x','>','10',':','='],ans:'ifx>10:'}]},
+{t:'ลูป',i:'🔁',q:[
+ {q:'ควรใช้ลูปเมื่อไหร่?',o:['ต้องทำสิ่งเดิมซ้ำหลายรอบ','ต้องเก็บค่าไว้ใช้ทีหลัง','ต้องตัดสินใจเลือกทาง'],a:0},
+ {q:'โค้ดนี้แสดงคำว่า Hi กี่ครั้ง?',code:'for i in range(3):\n    print("Hi")',o:['1 ครั้ง','3 ครั้ง','4 ครั้ง'],a:1},
+ {q:'โค้ดนี้แสดงผลอะไร?',code:'for i in range(1, 4):\n    print(i)',o:['1 2 3','1 2 3 4','0 1 2 3'],a:0},
+ {q:'ต้องการแสดงคำว่า Go 100 ครั้ง ควรใช้อะไร?',o:['พิมพ์ print 100 บรรทัด','ใช้ลูป for','ใช้ if'],a:1}]},
+{t:'ฟังก์ชัน',i:'🧩',q:[
+ {q:'ฟังก์ชันคืออะไร?',o:['ชุดคำสั่งที่ตั้งชื่อไว้ เรียกใช้ซ้ำได้','ตัวแปรที่เก็บตัวเลข','ข้อความอธิบายโค้ด'],a:0},
+ {q:'โค้ดนี้แสดงคำว่า Hi กี่ครั้ง?',code:'def hello():\n    print("Hi")\n\nhello()\nhello()',o:['0 ครั้ง','1 ครั้ง','2 ครั้ง'],a:2},
+ {q:'โค้ดนี้แสดงผลอะไร?',code:'def add(a, b):\n    return a + b\n\nprint(add(2, 3))',o:['23','5','add'],a:1},
+ {q:'เรียกใช้ฟังก์ชัน add ด้วยเลข 2 และ 3',arr:['add','(','2',',','3',')','def'],ans:'add(2,3)'}]}
+];
+let done=0,xp=0,S=null,gems=30,own={};
+try{const d=JSON.parse(localStorage.getItem('cq')||'{}');done=d.done||0;xp=d.xp||0;gems=d.gems??30;own=d.own||{}}catch(e){}
+const CH=[{e:'🐱',n:'แมวบั๊ก',r:0},{e:'🐶',n:'หมาโค้ด',r:0},{e:'🐸',n:'กบลูป',r:0},{e:'🐥',n:'ลูกเจี๊ยบตัวแปร',r:0},{e:'🦊',n:'จิ้งจอกฟังก์ชัน',r:1},{e:'🐼',n:'แพนด้าเงื่อนไข',r:1},{e:'🦉',n:'นกฮูกดีบัก',r:1},{e:'🐙',n:'หมึกอาเรย์',r:1},{e:'🐉',n:'มังกร Python',r:2},{e:'🦄',n:'ยูนิคอร์นคอมไพล์',r:2},{e:'🤖',n:'โรบอท AI',r:2},{e:'👾',n:'ราชาบั๊ก',r:2}];
+const RN=['ธรรมดา','หายาก','ตำนาน'],RC=['#8aa0b8','#1fa6a0','#ffc93c'];
+function stats(){$('hxp').textContent='⚡ '+xp+' XP';$('hgem').textContent='💎 '+gems;try{localStorage.setItem('cq',JSON.stringify({done,xp,gems,own}))}catch(e){}}
+function tab(n){$('pv').hidden=n!==1;$('gv').hidden=n!==2;$('t1').className=n===1?'on':'';$('t2').className=n===2?'on':'';if(n===2)coll()}
+function coll(){
+ $('ccount').textContent=Object.keys(own).filter(k=>own[k]>0).length+'/'+CH.length;
+ $('coll').innerHTML=CH.map((c,i)=>{const n=own[i]||0;return '<div class="cc'+(n?'':' no')+'" style="--c:'+RC[c.r]+'">'+(n>1?'<i>×'+n+'</i>':'')+'<b>'+(n?c.e:'❓')+'</b>'+(n?c.n:'???')+'<br><small>'+RN[c.r]+'</small></div>'}).join('');
+}
+function pull(){
+ if(gems<30){$('gmsg').textContent='เพชรไม่พอ ไปเรียนบทเรียนเพื่อสะสมเพิ่มนะ';return}
+ gems-=30;const r=Math.random()*100,rar=r<8?2:r<30?1:0;
+ const pool=CH.map((c,i)=>({...c,i})).filter(c=>c.r===rar),c=pool[Math.random()*pool.length|0];
+ const dup=own[c.i]>0;own[c.i]=(own[c.i]||0)+1;if(dup)gems+=5;
+ stats();coll();$('gmsg').textContent='';
+ const v=$('rev');v.className='on';
+ v.innerHTML='<div class="rc" style="--c:'+RC[c.r]+'"><span class="badge">'+RN[c.r]+'</span><b>'+c.e+'</b><h2 class="k">'+c.n+'</h2><p>'+(dup?'ซ้ำ! คืนเพชร 💎 5':'ตัวละครใหม่ในคอลเลกชัน!')+'</p><button class="cta" id="rv">เยี่ยม</button></div>';
+ $('rv').onclick=()=>{v.className=''};
+}
+const $=id=>document.getElementById(id);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function home(){
+ $('lesson').className='';stats();
+ const P=$('path');P.innerHTML='';
+ const off=[0,48,68,28,-30,-58];
+ LS.forEach((l,i)=>{
+  const w=document.createElement('div');w.style.transform='translateX('+off[i%off.length]+'px)';
+  const st=i<done?'done':i===done?'cur':'';
+  w.innerHTML='<button class="node '+st+'" '+(i>done?'disabled':'')+' aria-label="บทที่ '+(i+1)+' '+l.t+'">'+(i===done?'<div class="bub">เริ่ม</div>':'')+'<span>'+l.i+'</span>'+(i<done?'<div class="chk">✅</div>':'')+'</button><div class="lab">'+l.t+'</div>';
+  w.querySelector('button').onclick=()=>start(i);P.appendChild(w)});
+ const t=document.createElement('div');t.style.cssText='font-size:48px;text-align:center;'+(done<LS.length?'filter:grayscale(1);opacity:.5':'');
+ t.textContent='🏆';P.appendChild(t);
+}
+function start(i){
+ S={i,q:LS[i].q.map(x=>({...x})),n:0,total:LS[i].q.length,ok:0,hearts:3,wrong:0,sel:null,pick:[],checked:false};
+ $('lesson').className='on';show();
+}
+function show(){
+ const L=$('lesson');
+ if(S.hearts<=0){L.innerHTML='<div class="body end"><div class="big">💔</div><h2>หัวใจหมดแล้ว</h2><p>ไม่เป็นไร ทบทวนอีกรอบแล้วลองใหม่ได้เลย</p></div><div class="foot"><div><button class="cta" id="re">ลองใหม่</button><br><br><button class="cta" style="background:var(--card);color:var(--ink)" id="bk">กลับหน้าหลัก</button></div></div>';
+  $('re').onclick=()=>start(S.i);$('bk').onclick=home;return}
+ if(!S.q.length){
+  const gain=20+(S.wrong?0:10),gg=S.i>=done?10+(S.wrong?0:5):3;xp+=gain;gems+=gg;done=Math.max(done,S.i+1);
+  L.innerHTML='<div class="body end"><div class="big">🎉</div><h2>จบบทเรียน “'+LS[S.i].t+'”</h2><div class="stats"><div>⚡ +'+gain+' XP</div><div>💎 +'+gg+'</div><div>❤️ '+S.hearts+'/3</div></div><p>'+(S.wrong?'ทำผิด '+S.wrong+' ข้อ ลองทำให้ไม่ผิดเลยเพื่อรับโบนัส':'ไม่ผิดเลย ได้โบนัส XP!')+'</p></div><div class="foot"><div><button class="cta" id="bk">ต่อไป</button></div></div>';
+  $('bk').onclick=home;return}
+ const q=S.q[0];S.sel=null;S.pick=[];S.checked=false;
+ let h='<div class="bar"><button class="x" id="qx" aria-label="ออก">✕</button><div class="prog"><i style="width:'+(S.ok/S.total*100)+'%"></i></div><span class="hearts">❤️ '+S.hearts+'</span></div><div class="body"><h2>'+esc(q.q)+'</h2>';
+ if(q.code)h+='<pre>'+esc(q.code)+'</pre>';
+ if(q.o){q._o=q._o||sh(q.o.map((t,k)=>({t,k})));h+=q._o.map((x,j)=>'<button class="opt" data-j="'+j+'">'+esc(x.t)+'</button>').join('')}
+ else{q._b=q._b||sh(q.arr);h+='<div class="slot" id="slot"></div><div class="bank" id="bank">'+q._b.map((t,j)=>'<button class="tok" data-j="'+j+'">'+esc(t)+'</button>').join('')+'</div>'}
+ h+='</div><div class="foot" id="foot"><div><div class="fb" id="fb"></div><button class="cta" id="chk" disabled>ตรวจคำตอบ</button></div></div>';
+ L.innerHTML=h;
+ $('qx').onclick=()=>{if(confirm('ออกจากบทเรียน? ความคืบหน้าของบทนี้จะหายไป'))home()};
+ if(q.o)L.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.checked)return;L.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');S.sel=+b.dataset.j;$('chk').disabled=false});
+ else L.querySelectorAll('.tok').forEach(b=>b.onclick=()=>{if(S.checked||b.classList.contains('used'))return;S.pick.push(+b.dataset.j);b.classList.add('used');slot()});
+ $('chk').onclick=check;
+}
+function slot(){
+ const q=S.q[0],s=$('slot');s.innerHTML='';
+ S.pick.forEach((j,k)=>{const b=document.createElement('button');b.className='tok';b.textContent=q._b[j];
+  b.onclick=()=>{if(S.checked)return;S.pick.splice(k,1);document.querySelector('#bank [data-j="'+j+'"]').classList.remove('used');slot()};s.appendChild(b)});
+ $('chk').disabled=!S.pick.length;
+}
+function check(){
+ const q=S.q[0];
+ if(S.checked){S.q.shift();show();return}
+ let ok,right;
+ if(q.o){ok=q._o[S.sel].k===q.a;right=q.o[q.a]}
+ else{ok=S.pick.map(j=>q._b[j]).join('')===q.ans;right=q.ans}
+ S.checked=true;
+ const f=$('foot');f.className='foot '+(ok?'ok':'bad');
+ if(ok){S.ok++;$('fb').textContent=['ถูกต้อง!','เยี่ยมมาก!','ใช่เลย!'][Math.random()*3|0]}
+ else{S.hearts--;S.wrong++;$('fb').textContent='คำตอบที่ถูกคือ: '+right;S.q.push({...q,_o:null,_b:null})}
+ document.querySelector('.prog i').style.width=(S.ok/S.total*100)+'%';
+ document.querySelector('.hearts').textContent='❤️ '+S.hearts;
+ $('chk').textContent='ต่อไป';
+ if(S.hearts<=0)$('chk').textContent='ดำเนินการต่อ';
+}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('pull').onclick=pull;
+home();
+</script>
+</body>
+</html>
