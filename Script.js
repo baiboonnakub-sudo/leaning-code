@@ -75,7 +75,8 @@ function pHome(r,u){
 function pAuth(reg){
  page('<h2 class="k">'+(reg?'สมัครสมาชิก':'เข้าสู่ระบบ')+'</h2><form class="card" id="af"><label>ชื่อผู้ใช้<input id="un" required minlength="3" maxlength="20" autocomplete="username"></label><label>รหัสผ่าน<input id="pw" type="password" required minlength="4" autocomplete="'+(reg?'new':'current')+'-password"></label><p class="err" id="er"></p><button class="cta">'+(reg?'สมัคร':'เข้าสู่ระบบ')+'</button></form><p class="mut">'+(reg?'มีบัญชีแล้ว? <a href="#login">เข้าสู่ระบบ</a>':'ยังไม่มีบัญชี? <a href="#register">สมัครสมาชิก</a>')+'</p>');
  $('af').onsubmit=async e=>{e.preventDefault();const n=$('un').value.trim(),h=await hash($('pw').value),er=$('er');
-  if(reg){if(DB.u[n]){er.textContent='ชื่อนี้ถูกใช้แล้ว';return}
+  if(reg){if(n.length<3){er.textContent='ชื่อผู้ใช้ต้องมีอย่างน้อย 3 ตัวอักษร';return}
+   if(DB.u[n]){er.textContent='ชื่อนี้ถูกใช้แล้ว';return}
    DB.u[n]={pw:h,xp:0,h:5,ht:Date.now(),done:{html:0,css:0,js:0},joined:new Date().toLocaleDateString('th-TH')}}
   else if(!DB.u[n]||DB.u[n].pw!==h){er.textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';return}
   DB.s=n;save();location.hash='learn'};
@@ -150,12 +151,12 @@ function check(){
  if(S.checked){S.q.shift();show();return}
  let ok,right;
  if(q.o){ok=q._o[S.sel].k===q.a;right=q.o[q.a]}
- else{const n=s=>s.toLowerCase().replace(/\s/g,'');ok=q.ans.some(a=>n(a)===n($('fin').value));right=q.ans[0];$('fin').readOnly=true}
+ else{const n=s=>{s=s.replace(/\s/g,'');return S.c==='js'?s:s.toLowerCase()};ok=q.ans.some(a=>n(a)===n($('fin').value));right=q.ans[0];$('fin').readOnly=true}
  S.checked=true;
  $('foot').className='foot '+(ok?'ok':'bad');
  if(ok){S.ok++;$('fb').textContent=['ถูกต้อง!','เยี่ยมมาก!','ใช่เลย!'][Math.random()*3|0]}
  else{lose(u);S.wrong++;$('fb').textContent='คำตอบที่ถูกคือ: '+right;S.q.push({...q,_o:null})}
- document.querySelector('.prog i').style.width=S.ok/S.total*100+'%';
+ $('lesson').querySelector('.prog i').style.width=S.ok/S.total*100+'%';
  document.querySelector('.hearts').textContent='❤️ '+u.h;
  $('chk').textContent=u.h<=0?'ดำเนินการต่อ':'ต่อไป';$('chk').disabled=false;
 }
