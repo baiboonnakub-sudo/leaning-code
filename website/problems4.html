@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Better Code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&amp;family=JetBrains+Mono&amp;family=Space+Grotesk:wght@400;700&amp;display=swap"><style>html,body{margin:0;min-height:100%;background:#121318}a{color:#6cc9a1;text-decoration:none}a:hover{color:#a5e5c8}button{font:inherit;cursor:pointer;background:#1a1b20;color:#e8e9ed;border:1px solid #2b2d34;padding:12px 16px;text-align:left}button:hover{border-color:#6cc9a1}pre{background:#1a1b20;padding:20px;overflow:auto;line-height:1.7}.row:hover .t{color:#6cc9a1}@keyframes up{from{opacity:0;transform:translateY(18px)}}section,h1,h2,pre,main{animation:up .6s ease-out backwards}h1{animation-delay:.08s}article{transition:transform .25s,box-shadow .25s}article:hover{transform:translateY(-6px);box-shadow:0 14px 30px #0008}a,button{transition:color .2s,border-color .2s,transform .2s,filter .2s}button:hover{transform:translateY(-2px);filter:brightness(1.15)}a:has(>div>span),.row,a[href^="course"],a[href^="problems"]{transition:transform .25s}.row:hover{transform:translateX(8px)}img{animation:zoom 14s ease-in-out infinite alternate}@keyframes zoom{to{object-position:center 65%}}sc-if p,p[aria-live]{animation:up .35s ease-out backwards}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}::selection{background:#6cc9a1;color:#121318}header{background:linear-gradient(#171a20,#121318);box-shadow:0 1px 18px #6cc9a122}header+div,section,main,header~div:not([aria-hidden]){background-image:radial-gradient(#6cc9a11f 1px,transparent 1.5px);background-size:26px 26px}section{position:relative}section::before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:160px;height:2px;background:linear-gradient(90deg,transparent,#6cc9a1,transparent)}h1{text-shadow:0 0 32px #6cc9a144}article{border-top:2px solid #6cc9a1!important;border-radius:8px}article:hover{box-shadow:0 14px 34px #6cc9a12b}.row:hover{background:linear-gradient(90deg,#6cc9a114,transparent)}pre{border:1px solid #2b2d34;border-left:3px solid #6cc9a1;border-radius:6px}button,input{border-radius:6px}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #6cc9a1;outline-offset:2px}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="background:#121318;color:#e8e9ed;font-family:Inter,sans-serif"><header style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 24px;border-bottom:1px solid #2b2d34"><a aria-label="Notifications" href="index.html#new" style="width:44px;height:44px;background:none;border:0;color:#6cc9a1;display:grid;place-items:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"></path></svg></a><a aria-label="Schedule" href="index.html#schedule" style="width:44px;height:44px;background:none;border:0;color:#6cc9a1;display:grid;place-items:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"></path></svg></a><a aria-label="Account" href="login.html" style="width:44px;height:44px;background:none;border:0;color:#6cc9a1;display:grid;place-items:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4a4 4 0 100 8 4 4 0 000-8M4 21c0-5 4-6 8-6s8 1 8 6"></path></svg></a><a href="search.html" style="font-family:'JetBrains Mono',monospace;font-size:13px;border:1px solid #3f6f5c;padding:9px 14px;width:240px">⌕ grep lessons</a><a href="courses.html" style="font-family:'JetBrains Mono',monospace;font-size:12px;margin-left:auto;border:1px solid #6cc9a1;padding:10px 14px">./courses</a></header><div style="max-width:720px;margin:0 auto;padding:56px 24px 96px"><a href="problems.html" style="font-size:12px;letter-spacing:.2em;color:#6cc9a1">← ALL PROBLEMS</a>
+<p style="font-size:12px;letter-spacing:.2em;color:#6cc9a1;margin:36px 0 12px">MEDIUM · SLIDING WINDOW · 25 MIN</p><h1 style="font-family:'Space Grotesk',sans-serif;font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.15;margin:0 0 24px">Longest Unique Window</h1>
+<div style="color:#9a9da6;font-size:16px;line-height:1.8"><p>Given a string, return the length of the longest substring with no repeated character.</p><p>Check every substring first, then reuse what you learned.</p></div>
+<div style="background:#1a1b20;border:1px solid #2b2d34;padding:22px;margin:32px 0 48px"><div style="font-size:12px;letter-spacing:.2em;color:#6cc9a1">EXAMPLES</div><div style="white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.8;margin-top:14px">Input: s = "abcabcbb"
+Output: 3
+
+Input: s = "bbbb"
+Output: 1</div></div>
+<div style="font-size:12px;letter-spacing:.2em;color:#6cc9a1;margin-bottom:16px">♢ HINTS</div><div style="border-top:1px solid #2b2d34"><div style="border-bottom:1px solid #2b2d34"><button onClick="{{ t0 }}" style="display:flex;justify-content:space-between;width:100%;background:none;border:0;padding:18px 0;font-size:16px">Hint 1<span style="color:#6cc9a1">{{ a0 }}</span></button><sc-if value="{{ o0 }}" hint-placeholder-val="{{ false }}"><p style="color:#9a9da6;margin:0 0 18px">Check every substring first.</p></sc-if></div><div style="border-bottom:1px solid #2b2d34"><button onClick="{{ t1 }}" style="display:flex;justify-content:space-between;width:100%;background:none;border:0;padding:18px 0;font-size:16px">Hint 2<span style="color:#6cc9a1">{{ a1 }}</span></button><sc-if value="{{ o1 }}" hint-placeholder-val="{{ false }}"><p style="color:#9a9da6;margin:0 0 18px">Keep a window that stays valid.</p></sc-if></div><div style="border-bottom:1px solid #2b2d34"><button onClick="{{ t2 }}" style="display:flex;justify-content:space-between;width:100%;background:none;border:0;padding:18px 0;font-size:16px">Hint 3<span style="color:#6cc9a1">{{ a2 }}</span></button><sc-if value="{{ o2 }}" hint-placeholder-val="{{ false }}"><p style="color:#9a9da6;margin:0 0 18px">Remember where each character was last seen.</p></sc-if></div></div>
+<button onClick="{{ toggle }}" style="margin-top:48px;background:none;border:1px solid #6cc9a1;border-radius:3px;color:#6cc9a1;font-size:12px;letter-spacing:.2em;padding:18px 26px">{{ label }}</button>
+<sc-if value="{{ show }}" hint-placeholder-val="{{ false }}"><pre>{{ code }}</pre></sc-if></div><section style="border-top:1px solid #2b2d34;padding:72px max(24px,calc(50% - 510px));"><div style="display:flex;flex-wrap:wrap;gap:56px"><div style="margin-right:auto;max-width:340px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:400;font-size:20px;margin-bottom:10px">BETTER <span style="color:#6cc9a1">CODE</span></div><p style="color:#9a9da6;font-size:14px;line-height:1.7;max-width:520px;margin:0">Short lessons on writing code that other people can read, change and trust.</p></div><div style="display:flex;flex-direction:column;gap:10px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6cc9a1">LEARN</div><a href="courses.html" style="color:#9a9da6;font-size:14px">All courses</a><a href="search.html" style="color:#9a9da6;font-size:14px">Search lessons</a></div><div style="display:flex;flex-direction:column;gap:10px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6cc9a1">SITE</div><a href="index.html#new" style="color:#9a9da6;font-size:14px">What’s new</a><a href="index.html#schedule" style="color:#9a9da6;font-size:14px">Study schedule</a><a href="index.html#instructor" style="color:#9a9da6;font-size:14px">Instructor</a></div></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9a9da6;margin-top:40px">© 2026 BETTER CODE</div></section></div>
+</template>
+<script>
+// Small runtime: fills {{ values }}, loops, conditions and button events
+class DCLogic {
+  setState(next) { Object.assign(this.state, next); this.update(); }
+}
+function startApp(Component) {
+  const app = document.getElementById('app');
+  const tpl = document.getElementById('tpl').content;
+  const logic = new Component();
+  const get = (scope, path) => path.trim().split('.').reduce((o, k) => (o == null ? o : o[k]), scope);
+  const fill = (text, scope) => text.replace(/\{\{(.*?)\}\}/g, (_, p) => get(scope, p) ?? '');
+  const ref = (node, name, scope) => get(scope, (node.getAttribute(name) || '').replace(/[{}]/g, ''));
+
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    if (tag === 'sc-if') {
+      if (ref(node, 'value', scope)) node.childNodes.forEach(c => build(c, scope, out));
+    } else if (tag === 'sc-for') {
+      (ref(node, 'list', scope) || []).forEach(item =>
+        node.childNodes.forEach(c => build(c, { ...scope, [node.getAttribute('as')]: item }, out)));
+    } else {
+      const el = node.cloneNode(false);
+      el.handlers = {};
+      for (const a of [...node.attributes]) {
+        if (a.name.startsWith('on')) {
+          el.removeAttribute(a.name);
+          const type = a.name === 'onchange' ? 'oninput' : a.name;
+          el.handlers[type] = get(scope, a.value.replace(/[{}]/g, ''));
+        } else el.setAttribute(a.name, fill(a.value, scope));
+      }
+      node.childNodes.forEach(c => build(c, scope, el));
+      out.appendChild(el);
+    }
+  }
+
+  // Update the page in place so inputs keep focus
+  function patch(old, fresh) {
+    const a = [...old.childNodes], b = [...fresh.childNodes];
+    b.forEach((n, i) => {
+      const o = a[i];
+      if (!o) { old.appendChild(n); apply(n); return; }
+      if (o.nodeName !== n.nodeName) { old.replaceChild(n, o); apply(n); return; }
+      if (n.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+      [...o.attributes].forEach(x => { if (!n.hasAttribute(x.name)) o.removeAttribute(x.name); });
+      [...n.attributes].forEach(x => { if (o.getAttribute(x.name) !== x.value) o.setAttribute(x.name, x.value); });
+      o.handlers = n.handlers;
+      apply(o, true);
+      patch(o, n);
+    });
+    a.slice(b.length).forEach(n => n.remove());
+  }
+  function apply(el, shallow) {
+    if (el.nodeType !== 1) return;
+    el.onclick = el.handlers?.onclick || null;
+    el.oninput = el.handlers?.oninput || null;
+    if (el.localName === 'input' && el.value !== (el.getAttribute('value') || '')) el.value = el.getAttribute('value') || '';
+    if (!shallow) [...el.children].forEach(c => apply(c));
+  }
+
+  logic.update = () => {
+    const scope = logic.renderVals ? logic.renderVals() : {};
+    const out = document.createDocumentFragment();
+    tpl.childNodes.forEach(c => build(c, scope, out));
+    patch(app, out);
+  };
+  logic.update();
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
+<script>
+class Component extends DCLogic {state={o:{},s:false};renderVals(){const {o,s}=this.state;const v={show:s,code:"const last = new Map();\nlet start = 0, best = 0;\nfor (let i = 0; i < s.length; i++) {\n  if (last.has(s[i])) start = Math.max(start, last.get(s[i]) + 1);\n  last.set(s[i], i);\n  best = Math.max(best, i - start + 1);\n}\nreturn best;",label:s?"HIDE THE SOLUTION":"SHOW THE SOLUTION",toggle:()=>this.setState({s:!s})};[0,1,2].forEach(j=>{v["o"+j]=!!o[j];v["a"+j]=o[j]?"⌃":"⌄";v["t"+j]=()=>this.setState({o:{...o,[j]:!o[j]}})});return v}}
+startApp(Component);
+</script>
+</body>
+</html>

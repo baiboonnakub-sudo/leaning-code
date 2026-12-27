@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap"><style>html,body{margin:0;min-height:100%;background:#121318}a{color:#6cc9a1;text-decoration:none}a:hover{color:#a5e5c8}@keyframes up{from{opacity:0;transform:translateY(18px)}}section,h1,h2,pre,main{animation:up .6s ease-out backwards}h1{animation-delay:.08s}article{transition:transform .25s,box-shadow .25s}article:hover{transform:translateY(-6px);box-shadow:0 14px 30px #0008}a,button{transition:color .2s,border-color .2s,transform .2s,filter .2s}button:hover{transform:translateY(-2px);filter:brightness(1.15)}a:has(>div>span),.row,a[href^="course"],a[href^="problems"]{transition:transform .25s}.row:hover{transform:translateX(8px)}img{animation:zoom 14s ease-in-out infinite alternate}@keyframes zoom{to{object-position:center 65%}}sc-if p,p[aria-live]{animation:up .35s ease-out backwards}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}::selection{background:#6cc9a1;color:#121318}header{background:linear-gradient(#171a20,#121318);box-shadow:0 1px 18px #6cc9a122}header+div,section,main,header~div:not([aria-hidden]){background-image:radial-gradient(#6cc9a11f 1px,transparent 1.5px);background-size:26px 26px}section{position:relative}section::before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:160px;height:2px;background:linear-gradient(90deg,transparent,#6cc9a1,transparent)}h1{text-shadow:0 0 32px #6cc9a144}article{border-top:2px solid #6cc9a1!important;border-radius:8px}article:hover{box-shadow:0 14px 34px #6cc9a12b}.row:hover{background:linear-gradient(90deg,#6cc9a114,transparent)}pre{border:1px solid #2b2d34;border-left:3px solid #6cc9a1;border-radius:6px}button,input{border-radius:6px}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #6cc9a1;outline-offset:2px}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px;background:#121318;color:#e8e9ed;font-family:Inter,sans-serif;font-size:14px">
+<a href="index.html" style="margin-bottom:32px">← Better Code</a>
+<div style="width:60px;height:60px;border-radius:16px;background:#6cc9a1;display:grid;place-items:center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#121318" stroke-width="1.8"><path d="M9 11a4 4 0 100-8 4 4 0 000 8M2 21v-2c0-6 14-6 14 0v2M19 8v6M16 11h6"></path></svg></div>
+<h1 style="margin:20px 0 6px;font-size:30px;text-align:center">Create your account</h1><p style="margin:0 0 32px;color:#9a9da6;font-size:16px">Sign up to get started</p>
+<div style="width:100%;max-width:440px;box-sizing:border-box;background:#1a1b20;border:1px solid #2b2d34;border-radius:14px;padding:32px">
+<button onClick="{{ google }}" style="font:inherit;font-weight:500;width:100%;height:50px;cursor:pointer;border-radius:3px;background:none;color:#e8e9ed;border:1px solid #2b2d34"><b style="margin-right:14px">G</b>Continue with Google</button>
+<div style="display:flex;align-items:center;gap:14px;margin:24px 0 4px;color:#9a9da6;font-size:12px"><span style="flex:1;border-top:1px solid #2b2d34"></span>OR<span style="flex:1;border-top:1px solid #2b2d34"></span></div>
+<div style="display:flex;justify-content:space-between;margin:18px 0 8px;font-size:14px;font-weight:500"><label for="email">Email</label></div><div style="display:flex;align-items:center;gap:12px;border:1px solid #2b2d34;padding:0 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9da6" stroke-width="1.8"><path d="M3 6h18v12H3zM3 7l9 7 9-7"></path></svg><input id="email" type="email" placeholder="you@example.com" value="{{ email }}" onChange="{{ set_email }}" style="flex:1;min-width:0;background:none;border:0;color:#e8e9ed;font:inherit;height:48px"></div><div style="display:flex;justify-content:space-between;margin:18px 0 8px;font-size:14px;font-weight:500"><label for="pw">Password</label></div><div style="display:flex;align-items:center;gap:12px;border:1px solid #2b2d34;padding:0 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9da6" stroke-width="1.8"><path d="M5 11h14v10H5zM8 11V8a4 4 0 018 0v3"></path></svg><input id="pw" type="password" placeholder="••••••••" value="{{ pw }}" onChange="{{ set_pw }}" style="flex:1;min-width:0;background:none;border:0;color:#e8e9ed;font:inherit;height:48px"></div><div style="display:flex;justify-content:space-between;margin:18px 0 8px;font-size:14px;font-weight:500"><label for="pw2">Confirm password</label></div><div style="display:flex;align-items:center;gap:12px;border:1px solid #2b2d34;padding:0 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9da6" stroke-width="1.8"><path d="M5 11h14v10H5zM8 11V8a4 4 0 018 0v3"></path></svg><input id="pw2" type="password" placeholder="••••••••" value="{{ pw2 }}" onChange="{{ set_pw2 }}" style="flex:1;min-width:0;background:none;border:0;color:#e8e9ed;font:inherit;height:48px"></div><button onClick="{{ submit }}" style="font:inherit;font-weight:500;width:100%;height:50px;cursor:pointer;border-radius:3px;background:#6cc9a1;color:#121318;border:0;margin-top:20px">Create account</button>
+<p aria-live="polite" style="color:#6cc9a1;text-align:center;margin:12px 0 0">{{ msg }}</p><div style="text-align:center;color:#9a9da6;line-height:1.8"><p>Already have an account? <a href="password.html" style="font-weight:500">Log in</a></p></div></div></div>
+</template>
+<script>
+// Small runtime: fills {{ values }}, loops, conditions and button events
+class DCLogic {
+  setState(next) { Object.assign(this.state, next); this.update(); }
+}
+function startApp(Component) {
+  const app = document.getElementById('app');
+  const tpl = document.getElementById('tpl').content;
+  const logic = new Component();
+  const get = (scope, path) => path.trim().split('.').reduce((o, k) => (o == null ? o : o[k]), scope);
+  const fill = (text, scope) => text.replace(/\{\{(.*?)\}\}/g, (_, p) => get(scope, p) ?? '');
+  const ref = (node, name, scope) => get(scope, (node.getAttribute(name) || '').replace(/[{}]/g, ''));
+
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    if (tag === 'sc-if') {
+      if (ref(node, 'value', scope)) node.childNodes.forEach(c => build(c, scope, out));
+    } else if (tag === 'sc-for') {
+      (ref(node, 'list', scope) || []).forEach(item =>
+        node.childNodes.forEach(c => build(c, { ...scope, [node.getAttribute('as')]: item }, out)));
+    } else {
+      const el = node.cloneNode(false);
+      el.handlers = {};
+      for (const a of [...node.attributes]) {
+        if (a.name.startsWith('on')) {
+          el.removeAttribute(a.name);
+          const type = a.name === 'onchange' ? 'oninput' : a.name;
+          el.handlers[type] = get(scope, a.value.replace(/[{}]/g, ''));
+        } else el.setAttribute(a.name, fill(a.value, scope));
+      }
+      node.childNodes.forEach(c => build(c, scope, el));
+      out.appendChild(el);
+    }
+  }
+
+  // Update the page in place so inputs keep focus
+  function patch(old, fresh) {
+    const a = [...old.childNodes], b = [...fresh.childNodes];
+    b.forEach((n, i) => {
+      const o = a[i];
+      if (!o) { old.appendChild(n); apply(n); return; }
+      if (o.nodeName !== n.nodeName) { old.replaceChild(n, o); apply(n); return; }
+      if (n.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+      [...o.attributes].forEach(x => { if (!n.hasAttribute(x.name)) o.removeAttribute(x.name); });
+      [...n.attributes].forEach(x => { if (o.getAttribute(x.name) !== x.value) o.setAttribute(x.name, x.value); });
+      o.handlers = n.handlers;
+      apply(o, true);
+      patch(o, n);
+    });
+    a.slice(b.length).forEach(n => n.remove());
+  }
+  function apply(el, shallow) {
+    if (el.nodeType !== 1) return;
+    el.onclick = el.handlers?.onclick || null;
+    el.oninput = el.handlers?.oninput || null;
+    if (el.localName === 'input' && el.value !== (el.getAttribute('value') || '')) el.value = el.getAttribute('value') || '';
+    if (!shallow) [...el.children].forEach(c => apply(c));
+  }
+
+  logic.update = () => {
+    const scope = logic.renderVals ? logic.renderVals() : {};
+    const out = document.createDocumentFragment();
+    tpl.childNodes.forEach(c => build(c, scope, out));
+    patch(app, out);
+  };
+  logic.update();
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
+<script>
+class Component extends DCLogic {state={email:"",pw:"",pw2:"",msg:""};renderVals(){const s=this.state;const say=msg=>this.setState({msg});const o={...s,google:()=>say("Demo only: Google sign-in is not connected."),forgot:()=>say("Demo only: password reset is not connected."),submit:()=>{if(!/^\S+@\S+\.\S+$/.test(s.email))return say("Please enter a valid email.");if(s.pw.length<8)return say("Password needs at least 8 characters.");if(s.pw!==s.pw2)return say("Passwords do not match.");say("Demo only: no account was created.")}};["email", "pw", "pw2"].forEach(k=>o["set_"+k]=e=>this.setState({[k]:e.target.value,msg:""}));return o}}
+startApp(Component);
+</script>
+</body>
+</html>
